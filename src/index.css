@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-yellow: #FACC15;
+  --color-yellow-dark: #ca8a04;
+  --color-obsidian: #111827;
+  --color-obsidian-light: #1f2937;
+  --color-obsidian-lighter: #374151;
+  --color-pearl: #FFFFFF;
+  --color-green: #22C55E;
+  --color-grey-light: #F3F4F6;
+
+  /* shadcn compat */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 47.9 95.8% 53.1%;
+  --primary-foreground: 26 83.3% 14.1%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 47.9 95.8% 53.1%;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-white text-obsidian font-body antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-yellow-500 text-obsidian font-heading font-700 text-sm tracking-wide clip-poly-btn transition-all duration-150 hover:bg-yellow-400 hover:shadow-yellow active:scale-95 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-obsidian text-pearl font-heading font-600 text-sm tracking-wide clip-poly-btn transition-all duration-150 hover:bg-obsidian-light active:scale-95;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent border-2 border-yellow-500 text-obsidian font-heading font-600 text-sm tracking-wide clip-poly-btn transition-all duration-150 hover:bg-yellow-500 hover:text-obsidian active:scale-95;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+  .card-poly {
+    @apply bg-white shadow-card clip-poly-card overflow-hidden;
+  }
+  .price-tag {
+    font-family: 'JetBrains Mono', monospace;
+    @apply font-semibold text-obsidian;
+  }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    @apply text-3xl font-800 text-obsidian leading-tight;
+  }
+  .section-subtitle {
+    font-family: 'Inter', sans-serif;
+    @apply text-grey-dark text-base leading-relaxed;
+  }
+  .badge-verified {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 bg-green text-white text-xs font-600 rounded-sm;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+  .badge-pending {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 bg-yellow-500 text-obsidian text-xs font-600 rounded-sm;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-500 text-grey-mid hover:text-pearl hover:bg-obsidian-light rounded-lg transition-all duration-200 cursor-pointer;
+    font-family: 'Inter', sans-serif;
+  }
+  .sidebar-link.active {
+    @apply bg-yellow-500 text-obsidian font-600;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  }
+  .dashboard-card {
+    @apply bg-white border border-grey-light shadow-card p-6;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+  .stat-card {
+    @apply bg-obsidian text-pearl p-6;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f3f4f6; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #111827; }
+
+/* Polygon animations */
+.poly-bg-anim {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 50%, #111827 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Map pin pulse */
+.map-pin-pulse {
+  animation: mapPulse 2s ease-in-out infinite;
+}
+@keyframes mapPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(250,204,21,0.7); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(250,204,21,0); }
+}
+
+/* Counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Drawer slide */
+@keyframes drawerSlide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.drawer-slide { animation: drawerSlide 0.3s ease-out; }
+
+/* Toast green */
+.toast-success {
+  @apply fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-4 bg-green text-white shadow-float-lg;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Font weight utilities */
+.font-600 { font-weight: 600; }
+.font-700 { font-weight: 700; }
+.font-800 { font-weight: 800; }
+.font-900 { font-weight: 900; }
